@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>Administracija Treninga i Usluga</h1>
+<a href="{{ url_for('main.add_training_item') }}" class="btn btn-primary mb-3">Dodaj Novi Trening/Uslugu</a>
+<table class="table table-striped">
+    <thead>
+        <tr>
+            <th>Naziv Treninga/Usluge</th>
+            <th>Opis</th>
+            <th>Cijena (€)</th>
+            <th>Akcije</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for item in training_items %}
+        <tr>
+            <td>{{ item.name }}</td>
+            <td>{{ item.description }}</td>
+            <td>€{{ item.price }}</td>
+            <td>
+                <a href="{{ url_for('main.edit_training_item', id=item.id) }}" class="btn btn-secondary">Uredi</a>
+            </td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+{% endblock %}

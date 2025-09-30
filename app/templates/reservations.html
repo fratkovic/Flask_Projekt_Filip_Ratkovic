@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>Pregled Rezerviranih Termina</h1>
+<p class="lead">Popis svih zabilježenih rezervacija treninga.</p>
+<table class="table table-striped">
+    <thead>
+        <tr>
+            <th>Ime</th>
+            <th>Email</th>
+            <th>Datum</th>
+            <th>Vrijeme</th>
+            <th>Broj osoba</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for reservation in reservations %}
+        <tr>
+            <td>{{ reservation.name }}</td>
+            <td>{{ reservation.email }}</td>
+            <td>{{ reservation.date }}</td>
+            <td>{{ reservation.time }}</td>
+            <td>{{ reservation.guests }}</td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+{% endblock %}

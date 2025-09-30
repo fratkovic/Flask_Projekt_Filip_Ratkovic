@@ -1,0 +1,19 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>Promotivni Paketi i Akcije</h1>
+<p class="lead">Iskoristite posebne pogodnosti i započnite s treninzima uz odlične pakete!</p>
+<div class="row">
+    {% for special in specials %}
+    <div class="col-md-3 mb-4">
+        <div class="card">
+            <img src="{{ url_for('static', filename=special.image_url[8:]) }}" class="card-img-top" alt="{{ special.name }}">
+            <div class="card-body">
+                <h5 class="card-title">{{ special.name }}</h5>
+                <p class="card-text">{{ special.description }}</p>
+                <p class="card-text"><strong>Cijena: €{{ special.price }}</strong></p>
+            </div>
+        </div>
+    </div>
+    {% endfor %}
+</div>
+{% endblock %}

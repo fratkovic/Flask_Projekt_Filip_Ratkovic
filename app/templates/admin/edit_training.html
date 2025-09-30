@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>{% if item and item.id %}Uredi{% else %}Dodaj{% endif %} Trening/Uslugu</h1>
+<form method="post" enctype="multipart/form-data" action="{{ url_for('main.edit_training_item', id=item.id) if item and item.id else url_for('main.add_training_item') }}">
+    {{ form.hidden_tag() }}
+    <div class="form-group">
+        {{ form.name.label }} {{ form.name(class="form-control") }}
+    </div>
+    <div class="form-group">
+        {{ form.description.label }} {{ form.description(class="form-control") }}
+    </div>
+    <div class="form-group">
+        {{ form.price.label }} {{ form.price(class="form-control") }}
+    </div>
+    <div class="form-group">
+        {{ form.image.label }} {{ form.image(class="form-control-file") }}
+    </div>
+    <button type="submit" class="btn btn-primary">{% if item and item.id %}Spremi promjene{% else %}Dodaj trening/uslugu{% endif %}</button>
+</form>
+{% endblock %}

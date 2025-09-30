@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="jumbotron">
+    <h1 class="display-4">Dobrodošli u Vaš Fitness Studio!</h1>
+    <p class="lead">Započnite svoje putovanje prema zdravlju i snazi već danas.</p>
+</div>
+<h2>Izdvojeni Paketi i Ponude</h2>
+<hr>
+<div class="row">
+    {% for special in specials %}
+    <div class="col-md-3 mb-4">
+        <div class="card">
+            <img src="{{ url_for('static', filename=special.image_url[8:]) }}" class="card-img-top" alt="{{ special.name }}">
+            <div class="card-body">
+                <h5 class="card-title">{{ special.name }}</h5>
+                <p class="card-text">{{ special.description }}</p>
+                <p class="card-text"><strong>€{{ special.price }}</strong></p> 
+            </div>
+        </div>
+    </div>
+    {% endfor %}
+</div>
+{% endblock %}

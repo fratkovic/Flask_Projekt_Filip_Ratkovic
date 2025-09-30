@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>Rezervacija Termina</h1>
+<p class="lead">Molimo unesite podatke za rezervaciju termina za trening.</p>
+<form method="post" action="{{ url_for('main.reservation') }}">
+    {{ form.hidden_tag() }}
+    <div class="form-group">
+        {{ form.name.label }} {{ form.name(class="form-control") }}
+    </div>
+    <div class="form-group">
+        {{ form.email.label }} {{ form.email(class="form-control") }}
+    </div>
+    <div class="form-group">
+        {{ form.date.label }} {{ form.date(class="form-control") }}
+    </div>
+    <div class="form-group">
+        {{ form.time.label }} {{ form.time(class="form-control") }}
+    </div>
+    <div class="form-group">
+        {{ form.guests.label }} {{ form.guests(class="form-control") }}
+    </div>
+    <button type="submit" class="btn btn-primary">Potvrdi Rezervaciju Termina</button>
+</form>
+{% endblock %}
