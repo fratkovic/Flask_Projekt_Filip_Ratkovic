@@ -25,3 +25,34 @@ Aplikacija koristi princip modularnosti kroz definiranje različitih ruta u rout
 
 ### Zaključak
 Ova aplikacija pruža jednostavno i efikasno rješenje za digitalno upravljanje rasporedom treninga i rezervacijama termina u fitness studijima, uz mogućnost administracije promotivnih ponuda putem intuitivnog administracijskog sučelja.
+
+# Pokretanje Aplikacije (Upute za Lokalno Pokretanje)
+
+Slijedite ove korake za postavljanje i pokretanje aplikacije na lokalnom računalu.
+
+## 1. Kloniranje Repozitorija
+Otvorite terminal i klonirajte projekt:
+git clone [https://github.com/fratkovic/Flask_Projekt_Filip_Ratkovic.git](https://github.com/fratkovic/Flask_Projekt_Filip_Ratkovic.git)
+cd Flask_Projekt_Filip_Ratkovic
+
+## 2. Kreiranje okruženja
+python -m venv venv
+
+## 3. Nakon kreiranja, aktivirajte okruženje ovisno o operativnom sustavu:
+Za Windows CMD;
+venv\Scripts\activate
+
+Za Windows Powershell:
+.\venv\Scripts\Activate.ps1
+
+Za Linux/macOS
+source venv/bin/activate
+
+## 4. Instalacija Zavisnosti
+pip install -r requirements.txt
+
+## 5. Pokretanje Aplikacije
+set FLASK_APP=app
+flask run
+
+Aplikacija će biti dostupna na adresi: http://127.0.0.1:5000/

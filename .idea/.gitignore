@@ -6,3 +6,15 @@
 # Datasource local storage ignored files
 /dataSources/
 /dataSources.local.xml
+
+# Python Virtual Environment
+venv/
+
+# Python Compiled Files (Needed even if venv is deleted)
+__pycache__/
+*.pyc
+
+# Operating System and IDE Files
+.DS_Store
+Thumbs.db
+.vscode/
